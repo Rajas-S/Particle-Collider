@@ -3,7 +3,7 @@ A simulation for perfectly elastic collisions
 web access: https://rajas-s.github.io/Particle-Collider-JS/  
 
 TODO:  
--optimise collision solving code  
+-Fix webgl particle renderer to include colour, circles, and mousegrab area.   
   
 Optimisations in Place:  
 -replaced vector2 objects with arrays and later variables.  
@@ -11,5 +11,6 @@ Optimisations in Place:
 -swtiched from p5.js library rendering to canvas API  
 -added rendering quality options to give user ability to lower rendering cost  
 -implemented spatial partitioning algorithm to reduce number of collision checks in most cases  
+-use webgl to render all particles using gpu  
 
 

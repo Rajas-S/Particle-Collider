@@ -30,8 +30,12 @@ function initGUI(){
 
 function drawGUI(){
     // draw main GUI frame
-    ctx.fillStyle = "rgb(0,0,40)";
-    ctx.fillRect(SCREENX1-PADDING,SCREENY1-PADDING,SCREENX2-SCREENX1+2*PADDING,SCREENY2-SCREENY1+2*PADDING);
+    gl.clearColor(0,0,0.16,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    
+    //ctx.fillStyle = "rgb(0,0,40)";
+    //ctx.fillRect(SCREENX1-PADDING,SCREENY1-PADDING,SCREENX2-SCREENX1+2*PADDING,SCREENY2-SCREENY1+2*PADDING);
 }
 function GUI(){
     // mouse grab

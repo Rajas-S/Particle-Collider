@@ -8,24 +8,24 @@ function pupdate(_this,deltaTime,SIMSPEED){
   pvy[_this] += pay*deltaTime * SIMSPEED;
 }
 
-function pdraw(_this){
-  if(showparticlecolour){
-    let speedSq = pvx[_this]*pvx[_this]+pvy[_this]*pvy[_this];
-    let KE = pmass[_this]*speedSq*0.003;
-    const r = clamp(KE,0,255);
-    const g = clamp(180-KE*KE*0.0005,0,255);
-    const b = clamp(255-KE*3,0,255);
-    //fill(r,g,b);
-    ctx.fillStyle = `rgb(${r},${g},${b})`;
-  }
-  else{ctx.fillStyle = `rgb(${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE})`;}
-  if(particlerect){ctx.fillRect(px[_this]-pradius[_this],py[_this]-pradius[_this],pradius[_this]*2,pradius[_this]*2);}
-  else{
-    ctx.beginPath();
-    ctx.arc(px[_this],py[_this],pradius[_this],0,2*Math.PI);
-    ctx.fill();
-  }
-}
+// function pdraw(_this){
+//   if(showparticlecolour){
+//     let speedSq = pvx[_this]*pvx[_this]+pvy[_this]*pvy[_this];
+//     let KE = pmass[_this]*speedSq*0.003;
+//     const r = clamp(KE,0,255);
+//     const g = clamp(180-KE*KE*0.0005,0,255);
+//     const b = clamp(255-KE*3,0,255);
+//     ctx.fillStyle = `rgb(${r},${g},${b})`;
+//   }
+//   if(particlerect){
+//     ctx.fillRect(px[_this]-pradius[_this],py[_this]-pradius[_this],pradius[_this]*2,pradius[_this]*2);
+//   }
+//   else{
+//     ctx.beginPath();
+//     ctx.arc(px[_this],py[_this],pradius[_this],0,2*Math.PI);
+//     ctx.fill();
+//   }
+// }
 
 function pCheckWallCollision(_this,x1,y1,x2,y2){
 

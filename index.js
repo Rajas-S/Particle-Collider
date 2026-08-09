@@ -4,7 +4,8 @@
 
 const WIDTH = 1580, HEIGHT = 728;
 const SCREENX1 = 300, SCREENX2 = 1200, SCREENY1 = 0, SCREENY2 = HEIGHT
-const ctx = document.getElementById("myCanvas").getContext("2d");
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
 ctx.font = "18px serif";
 
 // add mouse event listeners
@@ -35,7 +36,7 @@ let showparticlecolour = 0;
 let particlerect = 1;
 
 let MAXPARTICLERADIUS = 5;
-const PARTICLECOLOURVALUE = 180;
+const PARTICLECOLOURVALUE = 0.7;
 
 let pause = 0;
 
@@ -143,12 +144,14 @@ function SpatialPartitioning(){
 function DoPhysics(){
   //particles check wall collision
   SpatialPartitioning();
+  ctx.fillStyle = `rgb(${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE})`;
   for(let i=0;i<n;i++){
     pCheckWallCollision(i,SCREENX1,SCREENY1,SCREENX2,SCREENY2);
     pupdate(i,dt,SIMSPEED);
-    pdraw(i,showparticlecolour,particlerect);
   }
-
+  
+  fillStyle = [PARTICLECOLOURVALUE,PARTICLECOLOURVALUE,PARTICLECOLOURVALUE,1];
+  pdraw();
 
 }
 function Render(){
