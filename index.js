@@ -142,6 +142,8 @@ function SpatialPartitioning(){
   }
 }
 
+// ----------------------------------------------------
+
 function DoPhysics(){
   //particles check wall collision
   SpatialPartitioning();
@@ -150,13 +152,6 @@ function DoPhysics(){
     pupdate(i,dt,SIMSPEED);
   }
   
-  if(showparticlecolour){
-    for(let i=0;i<n;i++){
-      let vx = pvx[i]; let vy = pvy[i];
-      pKE[i] = pmass[i]*(vx*vx+vy*vy)*0.003;
-    }
-  }
-  pdraw();
 
 }
 function Render(){
@@ -167,14 +162,16 @@ function Render(){
   GUI();
 
   // show grid
-  if(gridshow){
-    ctx.strokeStyle = "rgb(240,240,240)";
-    for(let x=0;x<numX;x++){
-      for(let y=0;y<numY;y++){
-        ctx.strokeRect(x*2*MAXPARTICLERADIUS+SCREENX1,y*2*MAXPARTICLERADIUS+SCREENY1,2*MAXPARTICLERADIUS,2*MAXPARTICLERADIUS);
-      }
+  if(gridshow){ctx.strokeStyle = "rgb(240,240,240)";for(let x=0;x<numX;x++){for(let y=0;y<numY;y++){ctx.strokeRect(x*2*MAXPARTICLERADIUS+SCREENX1,y*2*MAXPARTICLERADIUS+SCREENY1,2*MAXPARTICLERADIUS,2*MAXPARTICLERADIUS);}}}
+  
+  // render particles
+  if(showparticlecolour){
+    for(let i=0;i<n;i++){
+      let vx = pvx[i]; let vy = pvy[i];
+      pKE[i] = pmass[i]*(vx*vx+vy*vy)*0.003;
     }
   }
+  pdraw();
 }
 
 function main(){
@@ -182,9 +179,9 @@ function main(){
   dt = currenttime-lasttime;
   if(currenttime-lastfpstimestamp>0.2){fps = 1/dt; lastfpstimestamp=currenttime;}
   lasttime=currenttime;
-
-  Render();
+  
   DoPhysics();
+  Render();
 
   // request new frame
   requestAnimationFrame(main);
