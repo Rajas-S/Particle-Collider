@@ -3,7 +3,7 @@ A simulation for perfectly elastic collisions
 web access: https://rajas-s.github.io/Particle-Collider-JS/  
 
 TODO:  
--Fix webgl particle renderer to include colour, circles, and mousegrab area.   
+-implement mobile device accelerometer interactivity (only on mobile devices)  
   
 Optimisations in Place:  
 -replaced vector2 objects with arrays and later variables.  
