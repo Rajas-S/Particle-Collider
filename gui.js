@@ -39,11 +39,11 @@ function drawGUI(){
 function GUI(){
     // mouse grab
     if(mousedown && mouseX>SCREENX1 && mouseX<SCREENX2 && mouseY>SCREENY1 && mouseY<SCREENY2){
-        ctx.fillStyle = "rgb(220 220 220 / 50%)";
+        moveParticles(mouseX,mouseY,x_prev,y_prev);
+        ctx.fillStyle = "rgb(220 220 220 / 15%)";
         ctx.beginPath();
         ctx.arc(mouseX,mouseY,GRABRADIUS,0,2*Math.PI);
         ctx.fill();
-        moveParticles(mouseX,mouseY,x_prev,y_prev);
     }
     x_prev = mouseX; y_prev = mouseY;
 
