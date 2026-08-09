@@ -7,26 +7,34 @@ webglcanvas.width = webglcanvas.clientWidth;
 webglcanvas.height = webglcanvas.clientHeight;
 const xPX = 2/webglcanvas.width;
 const yPX = 2/webglcanvas.height;
-let fillStyle = [0,0,0,1];
+let fillStyle = [0.7,0.7,0.7,1];
 
 function setupParticleShader(){
-    // now we are compiling source code for the vertex shader in this js file
+    // compiling source code for the vertex shader in this js file
+
+    // taking input of x,y,radius
     const vertexShaderSourceCode = `#version 300 es
     precision mediump float;
 
     in float px;
     in float py;
     in float pradius;
+    in float pKE_input;
 
+    out float KE;
+  
     uniform float canvasWidth;
     uniform float canvasHeight;
 
     void main(){
+
         float x = ((px-290.0)/canvasWidth) * 2.0 - 1.0;
         float y = 1.0 - (py/canvasHeight) * 2.0;
         gl_Position = vec4(x, y, 0.0, 1.0);
-
         gl_PointSize = 2.0*pradius;
+
+        KE = pKE_input;
+
     }`;
 
 
@@ -41,15 +49,29 @@ function setupParticleShader(){
         return;
     }
 
-    // now we are compiling source code for fragment shader in this js file
+    // compiling source code for fragment shader in this js file
     const fragmentShaderSourceCode = `#version 300 es
     precision mediump float;
 
     uniform vec4 i_color;
+    in float KE;
+
     out vec4 outputColor;
 
+    uniform bool useParticleColor;
+
     void main(){
-        outputColor = vec4(i_color);
+
+        vec2 position = gl_PointCoord - vec2(0.5);
+        if(length(position)>0.5){discard;}
+
+        if(useParticleColor){
+            float r = KE / 255.0;
+            float g =  0.7 - KE*KE/510000.0;
+            float b = 1.0 - KE/85.0;
+            outputColor = vec4(r,g,b,1);
+        }
+        else{outputColor = vec4(i_color);}
     }` ;
 
 
@@ -85,15 +107,20 @@ gl.uniform1f(canvasHLocation, webglcanvas.height);
 const pxBuffer = gl.createBuffer();
 const pyBuffer = gl.createBuffer();
 const prBuffer = gl.createBuffer();
+const pKEBuffer = gl.createBuffer();
 
 const xLocation = gl.getAttribLocation(ParticleShader, "px");
 const yLocation = gl.getAttribLocation(ParticleShader, "py");
 const rLocation = gl.getAttribLocation(ParticleShader, "pradius");
+const KELocation = gl.getAttribLocation(ParticleShader, "pKE_input")
+
+const colorLocation = gl.getUniformLocation(ParticleShader,"i_color");
+gl.uniform4f(colorLocation,fillStyle[0],fillStyle[1],fillStyle[2],fillStyle[3]);
 
 function pdraw(){
 
-    const colorLocation = gl.getUniformLocation(ParticleShader,"i_color");
-    gl.uniform4f(colorLocation,fillStyle[0],fillStyle[1],fillStyle[2],fillStyle[3]);
+    const useParticleColorLocation = gl.getUniformLocation(ParticleShader,"useParticleColor");
+    gl.uniform1f(useParticleColorLocation,showparticlecolour);
 
     gl.bindBuffer(gl.ARRAY_BUFFER,pxBuffer);
     gl.enableVertexAttribArray(xLocation);
@@ -109,11 +136,12 @@ function pdraw(){
     gl.enableVertexAttribArray(rLocation);
     gl.vertexAttribPointer(rLocation,1,gl.FLOAT,false,0,0);
     gl.bufferData(gl.ARRAY_BUFFER,pradius,gl.DYNAMIC_DRAW);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER,pKEBuffer);
+    gl.enableVertexAttribArray(KELocation);
+    gl.vertexAttribPointer(KELocation,1,gl.FLOAT,false,0,0);
+    gl.bufferData(gl.ARRAY_BUFFER,pKE,gl.DYNAMIC_DRAW);
     
-
-
-
-
     gl.drawArrays(gl.POINTS, 0, n);
 
 }

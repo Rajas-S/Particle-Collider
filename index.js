@@ -33,7 +33,6 @@ let SIMSPEED = 1;
 let restitution = 0.9;
 let gridshow = 0;
 let showparticlecolour = 0;
-let particlerect = 1;
 
 let MAXPARTICLERADIUS = 5;
 const PARTICLECOLOURVALUE = 0.7;
@@ -49,6 +48,8 @@ let pvx = new Float32Array(n);
 let pvy = new Float32Array(n);
 let pax = 0;
 let pay = 0;
+
+let pKE = new Float32Array(n);
 
 let lasttime = performance.now()/1000;
 let lastfpstimestamp = lasttime;
@@ -144,19 +145,24 @@ function SpatialPartitioning(){
 function DoPhysics(){
   //particles check wall collision
   SpatialPartitioning();
-  ctx.fillStyle = `rgb(${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE},${PARTICLECOLOURVALUE})`;
   for(let i=0;i<n;i++){
     pCheckWallCollision(i,SCREENX1,SCREENY1,SCREENX2,SCREENY2);
     pupdate(i,dt,SIMSPEED);
   }
   
-  fillStyle = [PARTICLECOLOURVALUE,PARTICLECOLOURVALUE,PARTICLECOLOURVALUE,1];
+  if(showparticlecolour){
+    for(let i=0;i<n;i++){
+      let vx = pvx[i]; let vy = pvy[i];
+      pKE[i] = pmass[i]*(vx*vx+vy*vy)*0.003;
+    }
+  }
   pdraw();
 
 }
 function Render(){
   ctx.fillStyle = "rgb(0,0,8)"
   ctx.fillRect(0,0,WIDTH,HEIGHT);
+  ctx.clearRect(SCREENX1-PADDING,SCREENY1,SCREENX2-SCREENX1+2*PADDING,SCREENY2-SCREENY1);
   drawGUI();
   GUI();
 

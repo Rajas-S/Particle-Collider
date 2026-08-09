@@ -5,9 +5,14 @@
 }
 
 #webgl_canvas{
+    z-index: -1;
     position: absolute;
     left: 290px;
     top: 0px;
+}
+#myCanvas{
+    position: absolute;
+    z-index: 0;
 }
 
 body {

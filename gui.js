@@ -18,7 +18,6 @@ function initGUI(){
     pay_slider = new Slider(30,660,90,20,"Global Y-acceleration",16,0,240,120,200,-200,0,0,15);
 
     colour_toggle = new ToggleButton(30,380,"Colour",16,1);
-    particlerect_toggle =  new ToggleButton(130,380,"ParticleRect",16,0);
     gridshow_toggle =  new ToggleButton(30,440,"ShowGrid",16,0);
 
     framerate_infotext = new InfoText(1240,30,"FPS");
@@ -80,9 +79,6 @@ function GUI(){
 
     colour_toggle.draw();
     showparticlecolour = colour_toggle.click();
-
-    particlerect_toggle.draw();
-    particlerect = particlerect_toggle.click();
 
     gridshow_toggle.draw();
     gridshow = gridshow_toggle.click();
@@ -238,8 +234,9 @@ function resetfunc(){
     py = new Float32Array(n);
     pvx = new Float32Array(n);
     pvy = new Float32Array(n);
-    pax = new Float32Array(n);
-    pay = new Float32Array(n);
+    pax = 0;
+    pay = 0;
+    pKE = new Float32Array(n);
     new_MAXPARTICLERADIUS = document.getElementById("new_maxparticleradius").value;
     if(new_MAXPARTICLERADIUS!=""){MAXPARTICLERADIUS = new_MAXPARTICLERADIUS;}
     GnA = new Uint32Array(n);
