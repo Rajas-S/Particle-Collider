@@ -76,8 +76,8 @@ function setup() {
   ctx.lineWidth = 0.05;
   ctx.strokeStyle = "rgb(220,220,220)";
   // initalise n random particles with random attributes
-  if(sameparticlesize){for(let i=0;i<n;i++){pradius[i] = MAXPARTICLERADIUS;}}
-  else{for(let i=0;i<n;i++){pradius[i] = Math.random()*MAXPARTICLERADIUS+0.1;}}
+  if(sameparticlesize){for(let i=0;i<n;i++){pradius[i] = MAXPARTICLERADIUS*0.8;}}
+  else{for(let i=0;i<n;i++){pradius[i] = Math.random()*MAXPARTICLERADIUS*0.8+0.1;}}
   for(let i=0;i<n;i++){
     px[i] = Math.random()*(SCREENX2-SCREENX1)+SCREENX1;
     py[i] = Math.random()*(SCREENY2-SCREENY1)+SCREENY1;
