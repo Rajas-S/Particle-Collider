@@ -2,10 +2,11 @@ const epsilon = 0.001;
 const overlapThresh = -0.001;
 
 function pupdate(_this,deltaTime,SIMSPEED){
-  px[_this] += pvx[_this]*deltaTime * SIMSPEED;
-  py[_this] += pvy[_this]*deltaTime * SIMSPEED;
+  // semi-implicit euler
   pvx[_this] += pax*deltaTime * SIMSPEED;
   pvy[_this] += pay*deltaTime * SIMSPEED;
+  px[_this] += pvx[_this]*deltaTime * SIMSPEED;
+  py[_this] += pvy[_this]*deltaTime * SIMSPEED;
 }
 
 function pCheckWallCollision(_this,x1,y1,x2,y2){
