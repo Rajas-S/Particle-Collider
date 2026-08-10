@@ -10,17 +10,12 @@ function pupdate(_this,deltaTime,SIMSPEED){
 
 function pCheckWallCollision(_this,x1,y1,x2,y2){
 
-  // application of velocity dampening is probably not correct but is good enough
+  // application of velocity dampening on wall collision
 
-  // if(px[_this]<pradius[_this]+x1){px[_this]=pradius[_this]+x1; pvx[_this]*=-1}
-  // if(px[_this]>x2-pradius[_this]){px[_this]=x2-pradius[_this]; pvx[_this]*=-1}
-  // if(py[_this]<pradius[_this]+y1){py[_this]=pradius[_this]+y1; pvy[_this]*=-1}
-  // if(py[_this]>y2-pradius[_this]){py[_this]=y2-pradius[_this]; pvy[_this]*=-1} 
-
-  if(px[_this]<pradius[_this]+x1){px[_this]=pradius[_this]+x1; pvx[_this]*=-1*restitution; pvy[_this]*=restitution;}
-  if(px[_this]>x2-pradius[_this]){px[_this]=x2-pradius[_this]; pvx[_this]*=-1*restitution; pvy[_this]*=restitution;}
-  if(py[_this]<pradius[_this]+y1){py[_this]=pradius[_this]+y1; pvy[_this]*=-1*restitution; pvx[_this]*=restitution;}
-  if(py[_this]>y2-pradius[_this]){py[_this]=y2-pradius[_this]; pvy[_this]*=-1*restitution; pvx[_this]*=restitution;} 
+  if(px[_this]<pradius[_this]+x1){px[_this]=pradius[_this]+x1; pvx[_this]*=-1*restitution;}
+  else if(px[_this]>x2-pradius[_this]){px[_this]=x2-pradius[_this]; pvx[_this]*=-1*restitution;}
+  if(py[_this]<pradius[_this]+y1){py[_this]=pradius[_this]+y1; pvy[_this]*=-1*restitution;}
+  else if(py[_this]>y2-pradius[_this]){py[_this]=y2-pradius[_this]; pvy[_this]*=-1*restitution;} 
 }
 
 function pCollide(_this,_other){
