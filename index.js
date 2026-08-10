@@ -33,6 +33,7 @@ let SIMSPEED = 1;
 let restitution = 0.9;
 let gridshow = 0;
 let showparticlecolour = 0;
+let sameparticlesize = 0;
 
 let MAXPARTICLERADIUS = 5;
 const PARTICLECOLOURVALUE = 0.7;
@@ -70,14 +71,16 @@ function setup() {
   ctx.lineWidth = 0.05;
   ctx.strokeStyle = "rgb(220,220,220)";
   // initalise n random particles with random attributes
+  if(sameparticlesize){for(let i=0;i<n;i++){pradius[i] = MAXPARTICLERADIUS;}}
+  else{for(let i=0;i<n;i++){pradius[i] = Math.random()*MAXPARTICLERADIUS+0.1;}}
   for(let i=0;i<n;i++){
     px[i] = Math.random()*(SCREENX2-SCREENX1)+SCREENX1;
     py[i] = Math.random()*(SCREENY2-SCREENY1)+SCREENY1;
-    pradius[i] = Math.random()*MAXPARTICLERADIUS+0.1;
     pmass[i] = pradius[i]*pradius[i];
     pvx[i] = Math.random()*300-150;
     pvy [i]= Math.random()*300-150;
   }
+
 }
 
 // -----------------------------------------------------
@@ -150,17 +153,17 @@ function CheckPartitionedCells(){
 
 function DoPhysics(){
   //particles check wall collision
-  const t0 = performance.now();
+  //const t0 = performance.now();
   CreateSpatialPartitions();
-  const t1 = performance.now();
+  //const t1 = performance.now();
   CheckPartitionedCells();
-  const t2 = performance.now();
+  //const t2 = performance.now();
   for(let i=0;i<n;i++){
     pCheckWallCollision(i,SCREENX1,SCREENY1,SCREENX2,SCREENY2);
     pupdate(i,dt,SIMSPEED);
   }
-  const t3 = performance.now();
-  console.log(`create partitions: ${t1-t0}, check partitions: ${t2-t1}, updates: ${t3-t2}`);
+  //const t3 = performance.now();
+  //console.log(`create partitions: ${t1-t0}, check partitions: ${t2-t1}, updates: ${t3-t2}`);
   
 
 }

@@ -26,10 +26,19 @@ canvas {
     touch-action: pinch-zoom;
 }
 
+
+#seperator{
+    position: absolute;
+    left: 1230px;
+    top: 300px;
+    width: 300px;
+    color: rgb(240,240,240);
+    font:  bold 24px serif;
+}
 #infoplate1{
     position: absolute;
     left: 1230px;
-    top: 260px;
+    top: 330px;
     width: 300px;
     color: rgb(240,50,120);
     font: bold 18px serif;
@@ -38,7 +47,7 @@ canvas {
 #infoplate2{
     position: absolute;
     left: 1230px;
-    top: 320px;
+    top: 390px;
     width: 300px;
     color: rgb(240,240,240);
     font:  14px serif;
