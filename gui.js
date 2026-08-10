@@ -10,14 +10,17 @@ function initGUI(){
     resetButton = new Button(1240,70,50,30,"Reset",16,240,240,240,resetfunc);
 
     simspeed_slider = new Slider(30,100,230,20,"Simulation Speed",16,240,170,0,5,0,1,1,0);
-    restitution_slider = new Slider(30,170,230,20,"Coefficient of Restitution",16,240,170,0,1.08,0,1,0.964,0.03);
+    restitution_slider = new Slider(30,170,230,20,"Coefficient of Restitution",16,240,170,0,1.08,0,1,0.981,0.01);
     grabradius_slider = new Slider(30,240,90,20,"Grab Radius",16,50,50,50,200,0,100,100,0);
     sensitivity_slider = new Slider(30,310,90,20,"Sensitivity",16,50,50,50,5,0,2,2,0);
     gridwidth_slider = new Slider(30,500,90,20,"Grid Width",16,50,50,50,0.50,0,0.1,0.1,0);
     pax_slider = new Slider(30,590,90,20,"Global X-acceleration",16,0,240,120,200,-200,0,0,15);
     pay_slider = new Slider(30,660,90,20,"Global Y-acceleration",16,0,240,120,200,-200,0,0,15);
+    densitymapbrightness_slider = new Slider(170,450,90,20,"Brightness",16,0,24,180,5.5,0.5,1,1,0);
+    densitymapsmoothingradius_slider = new Slider(170,520,90,20,"SmoothingRadius",16,0,24,180,200,1,10,10,0);
 
     colour_toggle = new ToggleButton(30,380,"Colour",16,1);
+    densityMap_toggle = new ToggleButton(170,380,"DensityMap",16,0);
     gridshow_toggle =  new ToggleButton(30,440,"ShowGrid",16,0);
     sameparticlesize_toggle =  new ToggleButton(1240,265,"Particles have same size after reset",16,0);
 
@@ -80,6 +83,17 @@ function GUI(){
 
     colour_toggle.draw();
     showparticlecolour = colour_toggle.click();
+
+    densityMap_toggle.draw();
+    densityMap = densityMap_toggle.click();
+
+    if(densityMap){
+        densitymapbrightness_slider.draw();
+        densityMapBrightness = densitymapbrightness_slider.click();
+
+        densitymapsmoothingradius_slider.draw();
+        densityMapSmoothingRadius = densitymapsmoothingradius_slider.click();
+    }
 
     gridshow_toggle.draw();
     gridshow = gridshow_toggle.click();

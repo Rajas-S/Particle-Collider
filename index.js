@@ -39,6 +39,9 @@ let MAXPARTICLERADIUS = 5;
 const PARTICLECOLOURVALUE = 0.7;
 
 let pause = 0;
+let densityMap = 1;
+let densityMapBrightness = 1;
+let densityMapSmoothingRadius = 10;
 
 let n = 1000;
 let pradius = new Float32Array(n);
@@ -64,6 +67,8 @@ let numX = Math.ceil((SCREENX2-SCREENX1)/(2*MAXPARTICLERADIUS));
 let numY = Math.ceil((SCREENY2-SCREENY1)/(2*MAXPARTICLERADIUS));
 let POSALEN = numX*numY+1;
 let posA = new Uint32Array(POSALEN);
+
+let alphaValues = new Float32Array(900*728);
 
 // -------------------------------------
 
@@ -184,6 +189,7 @@ function Render(){
       pKE[i] = pmass[i]*(vx*vx+vy*vy)*0.003;
     }
   }
+
   pdraw();
 }
 
