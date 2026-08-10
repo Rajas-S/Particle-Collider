@@ -4,6 +4,7 @@ web access: https://rajas-s.github.io/Particle-Collider-JS/
 
 TODO:  
 -implement mobile device accelerometer interactivity (only on mobile devices)  
+-create a density map to show particle density in different cells across the screen  
   
 Optimisations in Place:  
 -replaced vector2 objects with arrays and later variables.  
