@@ -73,14 +73,16 @@ function setup() {
   for(let i=0;i<n;i++){
     px[i] = Math.random()*(SCREENX2-SCREENX1)+SCREENX1;
     py[i] = Math.random()*(SCREENY2-SCREENY1)+SCREENY1;
-    pradius[i] = Math.random()*MAXPARTICLERADIUS*0.8+0.1;
+    pradius[i] = Math.random()*MAXPARTICLERADIUS+0.1;
     pmass[i] = pradius[i]*pradius[i];
     pvx[i] = Math.random()*300-150;
     pvy [i]= Math.random()*300-150;
   }
 }
 
-function SpatialPartitioning(){
+// -----------------------------------------------------
+
+function CreateSpatialPartitions(){
   // fill out Grid number Array (GnA)
   GnA.fill(0);
   posA.fill(0);
@@ -104,7 +106,9 @@ function SpatialPartitioning(){
     posA[GnA[i]]-=1;
     iA[posA[GnA[i]]]=i;
   }
+}
 
+function CheckPartitionedCells(){
   // do checks
   for(let i=0;i<POSALEN-1;i++){
     if(posA[i+1]-posA[i]>0){
@@ -146,11 +150,17 @@ function SpatialPartitioning(){
 
 function DoPhysics(){
   //particles check wall collision
-  SpatialPartitioning();
+  const t0 = performance.now();
+  CreateSpatialPartitions();
+  const t1 = performance.now();
+  CheckPartitionedCells();
+  const t2 = performance.now();
   for(let i=0;i<n;i++){
     pCheckWallCollision(i,SCREENX1,SCREENY1,SCREENX2,SCREENY2);
     pupdate(i,dt,SIMSPEED);
   }
+  const t3 = performance.now();
+  console.log(`create partitions: ${t1-t0}, check partitions: ${t2-t1}, updates: ${t3-t2}`);
   
 
 }
@@ -173,6 +183,8 @@ function Render(){
   }
   pdraw();
 }
+
+// ---------------------------------------------------------------
 
 function main(){
   currenttime = performance.now()*0.001;
