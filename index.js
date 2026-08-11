@@ -86,6 +86,9 @@ function setup() {
     pvy [i]= Math.random()*300-150;
   }
 
+  gl.bindBuffer(gl.ARRAY_BUFFER,prBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER,pradius,gl.DYNAMIC_DRAW);
+
 }
 
 // -----------------------------------------------------

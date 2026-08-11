@@ -135,43 +135,45 @@ const KELocation = gl.getAttribLocation(ParticleShader, "pKE_input")
 const colorLocation = gl.getUniformLocation(ParticleShader,"i_color");
 gl.uniform4f(colorLocation,fillStyle[0],fillStyle[1],fillStyle[2],fillStyle[3]);
 
+gl.bindBuffer(gl.ARRAY_BUFFER,pxBuffer);
+gl.enableVertexAttribArray(xLocation);
+gl.vertexAttribPointer(xLocation,1,gl.FLOAT,false,0,0);
+
+gl.bindBuffer(gl.ARRAY_BUFFER,pyBuffer);
+gl.enableVertexAttribArray(yLocation);
+gl.vertexAttribPointer(yLocation,1,gl.FLOAT,false,0,0);
+
+gl.bindBuffer(gl.ARRAY_BUFFER,prBuffer);
+gl.enableVertexAttribArray(rLocation);
+gl.vertexAttribPointer(rLocation,1,gl.FLOAT,false,0,0);
+
+gl.bindBuffer(gl.ARRAY_BUFFER,pKEBuffer);
+gl.enableVertexAttribArray(KELocation);
+gl.vertexAttribPointer(KELocation,1,gl.FLOAT,false,0,0);
+
+const useParticleColorLocation = gl.getUniformLocation(ParticleShader,"useParticleColor");
+const ShowDensityMapLocation = gl.getUniformLocation(ParticleShader,"ShowDensityMap");
+const SmoothingRadiusLocation = gl.getUniformLocation(ParticleShader,"SmoothingRadius");
+const BrightnessLocation = gl.getUniformLocation(ParticleShader,"Brightness");
+
 function pdraw(){
 
     densityMap ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND);
-    const useParticleColorLocation = gl.getUniformLocation(ParticleShader,"useParticleColor");
+    
     gl.uniform1f(useParticleColorLocation,showparticlecolour);
 
     gl.bindBuffer(gl.ARRAY_BUFFER,pxBuffer);
-    gl.enableVertexAttribArray(xLocation);
-    gl.vertexAttribPointer(xLocation,1,gl.FLOAT,false,0,0);
     gl.bufferData(gl.ARRAY_BUFFER,px,gl.DYNAMIC_DRAW);
 
     gl.bindBuffer(gl.ARRAY_BUFFER,pyBuffer);
-    gl.enableVertexAttribArray(yLocation);
-    gl.vertexAttribPointer(yLocation,1,gl.FLOAT,false,0,0);
     gl.bufferData(gl.ARRAY_BUFFER,py,gl.DYNAMIC_DRAW);
 
-    gl.bindBuffer(gl.ARRAY_BUFFER,prBuffer);
-    gl.enableVertexAttribArray(rLocation);
-    gl.vertexAttribPointer(rLocation,1,gl.FLOAT,false,0,0);
-    gl.bufferData(gl.ARRAY_BUFFER,pradius,gl.DYNAMIC_DRAW);
-
-    const ShowDensityMapLocation = gl.getUniformLocation(ParticleShader,"ShowDensityMap");
-    gl.uniform1i(ShowDensityMapLocation,densityMap);
-
-    const SmoothingRadiusLocation = gl.getUniformLocation(ParticleShader,"SmoothingRadius");
-    gl.uniform1f(SmoothingRadiusLocation,densityMapSmoothingRadius);
-
-    const BrightnessLocation = gl.getUniformLocation(ParticleShader,"Brightness");
-    gl.uniform1f(BrightnessLocation,densityMapBrightness);
-
-    // const ParticlenumLocation = gl.getUniformLocation(ParticleShader,"Particlenum");
-    // gl.uniform1f(ParticlenumLocation,n);
-    
     gl.bindBuffer(gl.ARRAY_BUFFER,pKEBuffer);
-    gl.enableVertexAttribArray(KELocation);
-    gl.vertexAttribPointer(KELocation,1,gl.FLOAT,false,0,0);
     gl.bufferData(gl.ARRAY_BUFFER,pKE,gl.DYNAMIC_DRAW);
+
+    gl.uniform1i(ShowDensityMapLocation,densityMap);
+    gl.uniform1f(SmoothingRadiusLocation,densityMapSmoothingRadius);
+    gl.uniform1f(BrightnessLocation,densityMapBrightness);
     
     gl.drawArrays(gl.POINTS, 0, n);
 
